@@ -1236,6 +1236,42 @@ html[data-theme="dark"] #heroes{background:linear-gradient(180deg,rgba(51,39,15,
 .ht-explain{background:var(--teal-soft);border-radius:15px;padding:13px 17px;font-weight:800;line-height:1.9;margin-top:11px}
 .ht-level{display:inline-block;background:var(--teal);color:#fff;font-family:"Cairo";font-weight:900;font-size:.87rem;padding:3px 14px;border-radius:999px}
 @media(max-width:640px){.dc-choices{grid-template-columns:1fr}.hw-board{grid-template-columns:1fr}.dc-timer{font-size:1.6rem}}
+/* ===== منصة الأبطال: محاكي الامتحان + المدرس الذكي + معمل التجارب ===== */
+.plat-jump{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 20px}
+.plat-jump a{flex:1 1 150px;text-align:center;text-decoration:none;background:var(--surface);border:2px solid var(--line);border-radius:16px;padding:13px 10px;font-family:"Cairo";font-weight:900;color:var(--ink)}
+.plat-jump a:hover{border-color:var(--amber)}
+.plat-jump a small{display:block;font-family:inherit;font-weight:700;color:var(--muted);font-size:.85rem;margin-top:2px}
+.dc-streak{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0;font-weight:900}
+.dc-streak .flame{background:var(--amber-soft);border:2px dashed var(--amber);border-radius:999px;padding:5px 16px}
+.ex-palette{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}
+.ex-palette button{width:44px;height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:900;cursor:pointer;position:relative}
+.ex-palette button.done{background:var(--teal-soft);border-color:var(--teal);color:var(--teal)}
+.ex-palette button.cur{border-color:var(--amber);box-shadow:0 0 0 2px var(--amber-soft)}
+.ex-palette button.flagged::after{content:"🚩";position:absolute;top:-9px;inset-inline-end:-5px;font-size:.72rem}
+.ex-topic{margin:10px 0;font-weight:800}
+.ex-topic .bar{height:13px;background:var(--bg);border:1px solid var(--line);border-radius:999px;overflow:hidden;margin-top:4px}
+.ex-topic .bar i{display:block;height:100%;background:var(--teal)}
+.ex-topic.weak .bar i{background:var(--coral)}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.lab-card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px}
+.lab-card h4{margin:0 0 6px;font-size:1.12rem}
+.lab-card p{margin:0 0 12px;font-weight:700;color:var(--muted);line-height:1.85}
+.lab-stage{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:16px;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.lab-ctrl{margin-top:13px;font-weight:900}
+.lab-ctrl label{display:flex;justify-content:space-between;gap:10px;margin-bottom:4px}
+.lab-ctrl input[type=range]{width:100%;accent-color:var(--teal);height:36px}
+.lab-out{font-family:"Cairo";font-weight:900;font-size:1.15rem;color:var(--teal);line-height:1.9}
+.frac-bar{display:flex;width:100%;max-width:340px;height:52px;border:3px solid var(--teal);border-radius:10px;overflow:hidden}
+.frac-bar i{flex:1;background:var(--surface2);border-inline-end:2px solid var(--teal)}
+.frac-bar i.on{background:var(--amber)}
+.frac-bar i:last-child{border-inline-end:0}
+.matter-box{position:relative;width:100%;max-width:320px;height:110px;border:3px solid var(--teal);border-top:0;border-radius:0 0 16px 16px;overflow:hidden;background:var(--surface2)}
+.matter-box i{position:absolute;width:15px;height:15px;border-radius:50%;background:var(--teal)}
+.bulb{font-size:3.4rem;line-height:1;filter:grayscale(1) brightness(.75);transition:filter .25s ease}
+.lab-q{margin-top:13px;font-weight:800;line-height:1.9}
+.lab-q .dc-choices{margin-top:8px}
+@media(max-width:760px){.lab-grid{grid-template-columns:1fr}.plat-jump a{flex-basis:44%}}
+@media(prefers-reduced-motion:reduce){.bulb{transition:none}}
 @media(max-width:760px){.hero{padding-top:24px}.hero p.lead{margin-bottom:18px}.hero-ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hero-ctas .btn:first-child{grid-column:1/-1}.hero-ctas .btn{min-height:54px;padding:12px 10px}}
 </style>
 </head>
@@ -1260,7 +1296,7 @@ html[data-theme="dark"] #heroes{background:linear-gradient(180deg,rgba(51,39,15,
       <a class="nav-link" href="#syllabus">الصفوف</a>
       <a class="nav-link" href="#notes">المذكرات</a>
       <a class="nav-link" href="#level-test">اختبر ابنك</a>
-      <a class="nav-link" href="#heroes">عالم الأبطال</a>
+      <a class="nav-link" href="#heroes">🏆 منصة الأبطال</a>
       <a class="nav-link" href="#lessons">الدروس</a>
       <a class="nav-link" href="#contact">تواصل</a>
     </nav>
@@ -1280,7 +1316,11 @@ html[data-theme="dark"] #heroes{background:linear-gradient(180deg,rgba(51,39,15,
         <a class="ticker-item" href="#level-test"><span aria-hidden="true">🎯</span>اختبر ابنك مجانًا</a>
         <a class="ticker-item" href="#packages"><span aria-hidden="true">🧭</span>3 مستويات: مجاني / مراجعة / متابعة</a>
         <a class="ticker-item" href="#achievement-file"><span aria-hidden="true">📈</span>ملف إنجاز ابني</a>
-        <a class="ticker-item" href="#heroes"><span aria-hidden="true">🏅</span>عالم الأبطال وتحدي 5 دقائق</a>
+        <a class="ticker-item" href="#heroes"><span aria-hidden="true">🏆</span>دوري الأبطال التعليمي</a>
+        <a class="ticker-item" href="#daily-challenge"><span aria-hidden="true">⏱️</span>تحدي الخمس دقائق</a>
+        <a class="ticker-item" href="#exam-sim"><span aria-hidden="true">📝</span>محاكي الامتحان الحقيقي</a>
+        <a class="ticker-item" href="#hint-tutor"><span aria-hidden="true">🧑‍🏫</span>المدرس الذكي</a>
+        <a class="ticker-item" href="#lab"><span aria-hidden="true">🔬</span>معمل التجارب والمحاكاة</a>
         <a class="ticker-item" href="#trick"><span aria-hidden="true">✨</span>حيلة النهاردة</a>
         <a class="ticker-item" href="#why"><span aria-hidden="true">⭐</span>ليه مستر محمد؟</a>
         <a class="ticker-item" href="#daily"><span aria-hidden="true">🌟</span>تحدي اليوم</a>
@@ -1317,7 +1357,11 @@ html[data-theme="dark"] #heroes{background:linear-gradient(180deg,rgba(51,39,15,
         <a class="ticker-item" href="#level-test" tabindex="-1"><span aria-hidden="true">🎯</span>اختبر ابنك مجانًا</a>
         <a class="ticker-item" href="#packages" tabindex="-1"><span aria-hidden="true">🧭</span>3 مستويات: مجاني / مراجعة / متابعة</a>
         <a class="ticker-item" href="#achievement-file" tabindex="-1"><span aria-hidden="true">📈</span>ملف إنجاز ابني</a>
-        <a class="ticker-item" href="#heroes" tabindex="-1"><span aria-hidden="true">🏅</span>عالم الأبطال وتحدي 5 دقائق</a>
+        <a class="ticker-item" href="#heroes" tabindex="-1"><span aria-hidden="true">🏆</span>دوري الأبطال التعليمي</a>
+        <a class="ticker-item" href="#daily-challenge" tabindex="-1"><span aria-hidden="true">⏱️</span>تحدي الخمس دقائق</a>
+        <a class="ticker-item" href="#exam-sim" tabindex="-1"><span aria-hidden="true">📝</span>محاكي الامتحان الحقيقي</a>
+        <a class="ticker-item" href="#hint-tutor" tabindex="-1"><span aria-hidden="true">🧑‍🏫</span>المدرس الذكي</a>
+        <a class="ticker-item" href="#lab" tabindex="-1"><span aria-hidden="true">🔬</span>معمل التجارب والمحاكاة</a>
         <a class="ticker-item" href="#trick" tabindex="-1"><span aria-hidden="true">✨</span>حيلة النهاردة</a>
         <a class="ticker-item" href="#why" tabindex="-1"><span aria-hidden="true">⭐</span>ليه مستر محمد؟</a>
         <a class="ticker-item" href="#daily" tabindex="-1"><span aria-hidden="true">🌟</span>تحدي اليوم</a>
@@ -1358,7 +1402,11 @@ html[data-theme="dark"] #heroes{background:linear-gradient(180deg,rgba(51,39,15,
       <a href="#notes"><span class="mm-ic">📚</span> المذكرات — مراجعة ومراجعة ليلة الامتحان</a>
       <a href="#level-test"><span class="mm-ic">🎯</span> اختبر ابنك — اختبار مستوى مجاني</a>
       <a href="#achievement-file"><span class="mm-ic">📈</span> ملف إنجاز ابني — من أول اختبار لحد التحسن</a>
-      <a href="#heroes"><span class="mm-ic">🏅</span> عالم الأبطال — نقاط وشارات وتحدي 5 دقائق</a>
+      <a href="#heroes"><span class="mm-ic">🏆</span> دوري الأبطال — نقاط وميداليات وترتيب أسبوعي</a>
+      <a href="#daily-challenge"><span class="mm-ic">⏱️</span> تحدي الخمس دقائق — تحدي يومي وسلسلة إنجاز</a>
+      <a href="#exam-sim"><span class="mm-ic">📝</span> محاكي الامتحان — امتحان بوقت وتحليل أخطاء</a>
+      <a href="#hint-tutor"><span class="mm-ic">🧑‍🏫</span> المدرس الذكي — شرح خطوة بخطوة وتدريبات مشابهة</a>
+      <a href="#lab"><span class="mm-ic">🔬</span> معمل التجارب — تجارب تفاعلية للفهم</a>
       <a href="#lessons"><span class="mm-ic">💻</span> الدروس — حصص أونلاين وحجز مقعد</a>
       <a href="#contact"><span class="mm-ic">💬</span> تواصل — واتساب ويوتيوب</a>
       <a class="btn btn-amber" href="#level-test">🎯 اختبر ابنك مجانًا — 10 أسئلة</a>
@@ -1750,13 +1798,22 @@ html[data-theme="dark"] #heroes{background:linear-gradient(180deg,rgba(51,39,15,
   <section id="heroes">
     <div class="wrap">
       <div class="sec-head reveal">
-        <span class="sec-tag">🏅 عالم الأبطال والتحديات</span>
-        <h2>نقاط وشارات ولوحة شرف — من شغل ابنك الحقيقي</h2>
-        <p>النقاط بتتحسب تلقائيًا من بيانات ملف الإنجاز اللي مستر محمد مسجلها فعلًا: الاختبارات والواجبات المنجزة والأنشطة والحضور. مفيش أسماء ولا نقاط من بره الملف، ولوحة الشرف بتاعة آخر 7 أيام.</p>
+        <span class="sec-tag">🚀 منصة مستر محمد التعليمية</span>
+        <h2>منصة تخلي ابنك يحب يدخلها — حتى لو مفيش حصة النهاردة</h2>
+        <p>خمس أدوات بتشتغل مع بعض: منافسة أسبوعية بالنقاط والميداليات، تحدي يومي سريع، محاكاة امتحان حقيقية بوقت وتحليل أخطاء، مدرس ذكي يشرح خطوة بخطوة، ومعمل تجارب تفاعلي للفهم بدل الحفظ.</p>
       </div>
 
-      <div class="af-panel">
-        <h3>🏆 لوحة شرف الأسبوع</h3>
+      <nav class="plat-jump" aria-label="أدوات المنصة الخمس">
+        <a href="#heroes">🏆 دوري الأبطال<small>نقاط وميداليات وترتيب أسبوعي</small></a>
+        <a href="#daily-challenge">⏱️ تحدي الخمس دقائق<small>تحدي يومي وسلسلة إنجاز</small></a>
+        <a href="#exam-sim">📝 محاكي الامتحان<small>وقت محدد وتحليل أخطاء</small></a>
+        <a href="#hint-tutor">🧑‍🏫 المدرس الذكي<small>شرح خطوة بخطوة</small></a>
+        <a href="#lab">🔬 معمل التجارب<small>افهم بالتجربة</small></a>
+      </nav>
+
+      <div class="af-panel" id="league">
+        <h3>🏆 1) دوري الأبطال التعليمي — لوحة شرف الأسبوع</h3>
+        <p>الطلاب بيتنافسوا على النقاط والميداليات والترتيب الأسبوعي، والنقاط بتتحسب تلقائيًا من شغل ابنك الحقيقي المسجل في ملف الإنجاز: الاختبارات والواجبات المنجزة والأنشطة والحضور. مفيش أسماء ولا نقاط من بره الملف، والترتيب بيتجدد بآخر 7 أيام.</p>
         <div class="hw-rules" aria-label="قواعد حساب النقاط">
           <span class="hw-rule">📝 الاختبار: درجته ÷ 10 نقاط، ومكافأة +5 لو 90% أو أكتر</span>
           <span class="hw-rule">📚 واجب منجز: 5 نقاط</span>
@@ -1773,7 +1830,7 @@ html[data-theme="dark"] #heroes{background:linear-gradient(180deg,rgba(51,39,15,
       </div>
 
       <div class="af-panel" id="daily-challenge">
-        <h3>⏱️ تحدي الـ 5 دقائق اليومي</h3>
+        <h3>⏱️ 2) تحدي الخمس دقائق اليومي</h3>
         <p>10 أسئلة رياضيات أو علوم في 5 دقائق، ونتيجة فورية ومراجعة لكل غلطة. أسئلة النهاردة ثابتة لكل طالب في نفس الصف والمادة، وبكرة بييجي تحدي جديد.</p>
         <div class="dc-bar">
           <div class="field"><label for="dcGrade">الصف</label>
@@ -1788,11 +1845,35 @@ html[data-theme="dark"] #heroes{background:linear-gradient(180deg,rgba(51,39,15,
           <button class="btn btn-amber" type="button" id="dcStart">🚀 ابدأ تحدي النهاردة</button>
           <div class="dc-timer" id="dcTimer" aria-live="off" hidden>5:00</div>
         </div>
+        <div class="dc-streak" id="dcStreak"><span class="flame">🔥 سلسلة الإنجاز: خلّص تحدي النهاردة وسجّله في ملف الإنجاز عشان سلسلتك تكبر كل يوم</span></div>
         <div id="dcBody" aria-live="polite"></div>
       </div>
 
+      <div class="af-panel" id="exam-sim">
+        <h3>📝 3) محاكي الامتحان الحقيقي</h3>
+        <p>امتحان بوقت محدد وأسئلة متنوعة من منهج الصف، تقدر تتنقل بين الأسئلة وترجع للي علّمت عليه بعلم 🚩، وفي الآخر نتيجة فورية وتحليل للأخطاء ونقاط الضعف درس درس — زي الامتحان الحقيقي بالظبط، بس من غير رهبة.</p>
+        <div class="dc-bar">
+          <div class="field"><label for="exGrade">الصف</label>
+            <select id="exGrade">
+              <option value="3">الصف الثالث الابتدائي</option>
+              <option value="4" selected>الصف الرابع الابتدائي</option>
+              <option value="5">الصف الخامس الابتدائي</option>
+              <option value="6">الصف السادس الابتدائي</option>
+            </select></div>
+          <div class="field"><label for="exSubject">المادة</label>
+            <select id="exSubject"><option value="math" selected>رياضيات</option><option value="science">علوم</option></select></div>
+          <div class="field"><label for="exCount">عدد الأسئلة</label>
+            <select id="exCount"><option value="10">10 أسئلة — تدريب سريع</option><option value="20" selected>20 سؤال — امتحان كامل</option></select></div>
+          <div class="field"><label for="exMinutes">الوقت</label>
+            <select id="exMinutes"><option value="10">10 دقائق</option><option value="20" selected>20 دقيقة</option><option value="30">30 دقيقة</option></select></div>
+          <button class="btn btn-amber" type="button" id="exStart">📝 ابدأ الامتحان</button>
+          <div class="dc-timer" id="exTimer" aria-live="off" hidden>20:00</div>
+        </div>
+        <div id="exBody" aria-live="polite"></div>
+      </div>
+
       <div class="af-panel" id="hint-tutor">
-        <h3>🧑‍🏫 مدرّس التلميحات</h3>
+        <h3>🧑‍🏫 4) المدرس الذكي — شرح خطوة بخطوة</h3>
         <p>بيشرح بتلميحات تدريجية ومش بيكشف الإجابة على طول، وبيظبط صعوبة التدريب حسب إجابات الطالب. <b>بصراحة:</b> ده مش ذكاء اصطناعي حي ومش متصل بأي خدمة خارجية — هو شغال بقواعد وأسئلة مجهزة مسبقًا من مستر محمد، فإجاباته مضمونة ومحسوبة، لكنه ما بيجاوبش على أسئلة حرة من بره موضوعاته.</p>
         <div class="dc-bar">
           <div class="field"><label for="htTopic">الموضوع</label>
@@ -1819,6 +1900,61 @@ html[data-theme="dark"] #heroes{background:linear-gradient(180deg,rgba(51,39,15,
           <button class="btn btn-teal" type="button" id="htStart">▶️ ابدأ التدريب</button>
         </div>
         <div id="htBody" aria-live="polite"></div>
+        <div class="lab-q">
+          <h4>✍️ اسأل المدرس الذكي عن مسألة</h4>
+          <p>اكتب المسألة وهيشرحها خطوة بخطوة، ويقولك الغلطة الشائعة فيها، ويديك تدريب مشابه تحله بنفسك. أمثلة: <b dir="ltr">3/4 + 1/2</b> · <b dir="ltr">45 × 6</b> · <b dir="ltr">96 ÷ 8</b> · <b dir="ltr">x + 7 = 15</b> · <b dir="ltr">25% من 80</b></p>
+          <div class="dc-bar">
+            <div class="field"><label for="stInput">المسألة</label>
+              <input id="stInput" type="text" dir="ltr" style="text-align:left" placeholder="3/4 + 1/2" autocomplete="off"></div>
+            <button class="btn btn-teal" type="button" id="stAsk">اشرح لي خطوة بخطوة 🧑‍🏫</button>
+          </div>
+          <div id="stBody" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="af-panel" id="lab">
+        <h3>🔬 5) معمل التجارب والمحاكاة</h3>
+        <p>حرّك المنزلقات بنفسك وشوف النتيجة بتتغير قدامك، وبعدين جاوب سؤال الملاحظة تحت كل تجربة. الفهم بالتجربة بيثبت أكتر من الحفظ.</p>
+        <div class="lab-grid">
+          <article class="lab-card">
+            <h4>🍕 معمل الكسور</h4>
+            <p>قسّم الشريط لأجزاء متساوية ولوّن جزء منها، وشوف الكسر بيتكتب إزاي.</p>
+            <div class="lab-stage"><div class="frac-bar" id="labFracBar" aria-hidden="true"></div><div class="lab-out" id="labFracOut"></div></div>
+            <div class="lab-ctrl"><label for="labFracDen">عدد الأجزاء (المقام) <b id="labFracDenV">4</b></label>
+              <input type="range" id="labFracDen" min="2" max="12" step="1" value="4"></div>
+            <div class="lab-ctrl"><label for="labFracNum">الأجزاء الملونة (البسط) <b id="labFracNumV">3</b></label>
+              <input type="range" id="labFracNum" min="1" max="12" step="1" value="3"></div>
+            <div class="lab-q" data-lab-q="frac"></div>
+          </article>
+          <article class="lab-card">
+            <h4>📐 معمل المستطيل: المساحة والمحيط</h4>
+            <p>كبّر وصغّر الطول والعرض، ولاحظ الفرق بين اللي جوه الشكل (المساحة) والسور اللي حواليه (المحيط).</p>
+            <div class="lab-stage"><svg id="labRectSvg" width="280" height="140" viewBox="0 0 280 140" role="img" aria-label="مستطيل يتغير طوله وعرضه بالمنزلقات"></svg><div class="lab-out" id="labRectOut"></div></div>
+            <div class="lab-ctrl"><label for="labRectL">الطول (سم) <b id="labRectLV">8</b></label>
+              <input type="range" id="labRectL" min="2" max="14" step="1" value="8"></div>
+            <div class="lab-ctrl"><label for="labRectW">العرض (سم) <b id="labRectWV">5</b></label>
+              <input type="range" id="labRectW" min="2" max="10" step="1" value="5"></div>
+            <div class="lab-q" data-lab-q="rect"></div>
+          </article>
+          <article class="lab-card">
+            <h4>🌡️ معمل حالات المادة</h4>
+            <p>سخّن وبرد المية وشوف جزيئاتها: في الثلج متقاربة وثابتة، وفي السائل بتتحرك، وفي البخار بتنتشر بسرعة.</p>
+            <div class="lab-stage"><div class="matter-box" id="labMatterBox" aria-hidden="true"></div><div class="lab-out" id="labMatterOut"></div></div>
+            <div class="lab-ctrl"><label for="labTemp">درجة الحرارة (°م) <b id="labTempV">25</b></label>
+              <input type="range" id="labTemp" min="-20" max="120" step="5" value="25"></div>
+            <div class="lab-q" data-lab-q="matter"></div>
+          </article>
+          <article class="lab-card">
+            <h4>💡 معمل الدائرة الكهربائية</h4>
+            <p>زوّد البطاريات أو المقاومة وشوف إضاءة المصباح بتتغير إزاي — وافتكر إن الكهرباء محتاجة دائرة مقفولة.</p>
+            <div class="lab-stage"><div class="bulb" id="labBulb" aria-hidden="true">💡</div><div class="lab-out" id="labCircuitOut"></div></div>
+            <div class="lab-ctrl"><label for="labBatt">عدد البطاريات <b id="labBattV">1</b></label>
+              <input type="range" id="labBatt" min="0" max="4" step="1" value="1"></div>
+            <div class="lab-ctrl"><label for="labRes">المقاومة <b id="labResV">2</b></label>
+              <input type="range" id="labRes" min="1" max="5" step="1" value="2"></div>
+            <div class="lab-q" data-lab-q="circuit"></div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
@@ -6245,6 +6381,8 @@ function dcFinish(){
     '<button type="button" class="btn btn-amber" id="dcTutor">🧑‍🏫 اتدرب على الغلطات بالتلميحات</button>'+
     "</div>";
   $("dcStart").textContent="🔁 العب تحدي النهاردة تاني (تدريب)";
+  var streakEl=$("dcStreak");
+  if(streakEl)streakEl.innerHTML='<span class="flame">🔥 تحدي النهاردة خلص ✅ — سجّله في ملف الإنجاز بزر «سجّلها» تحت عشان يوم النهاردة يتحسب في سلسلة إنجازك، وارجع بكرة لتحدي جديد</span>';
   $("dcSave").addEventListener("click",function(){
     if(window.__afRecordLevelTest)window.__afRecordLevelTest({score:score,total:dc.qs.length,subject:subjectAr,strong:strongList,weak:weakList,name:""});
   });
@@ -6442,6 +6580,283 @@ function htStart(){
 }
 $("htStart").addEventListener("click",htStart);
 $("htTopic").addEventListener("change",function(){if(ht.q)htStart();});
+
+/* ---------- محاكي الامتحان الحقيقي ---------- */
+var ex={qs:[],idx:0,answers:[],flags:[],timer:null,left:0,grade:4,subject:"math",done:false,startedAt:0};
+function exStop(){if(ex.timer){clearInterval(ex.timer);ex.timer=null;}}
+function exRender(){
+  var body=$("exBody"),q=ex.qs[ex.idx];if(!q)return;
+  var answered=ex.answers.filter(function(a){return a!=null;}).length;
+  body.innerHTML='<div class="dc-progress" aria-hidden="true"><div style="width:'+(answered/ex.qs.length*100)+'%"></div></div>'+
+    "<p><b>السؤال "+(ex.idx+1)+" من "+ex.qs.length+"</b> · "+q.topic+" · جاوبت على "+answered+" سؤال</p>"+
+    '<p class="dc-q">'+q.q+"</p>"+
+    '<div class="dc-choices">'+q.choices.map(function(c,i){
+      return '<button type="button" class="dc-choice" data-ex-choice="'+i+'" aria-pressed="'+(ex.answers[ex.idx]===i?"true":"false")+'">'+c+"</button>";
+    }).join("")+"</div>"+
+    '<div class="ex-palette" role="group" aria-label="التنقل بين أسئلة الامتحان">'+ex.qs.map(function(_,i){
+      return '<button type="button" data-ex-go="'+i+'" class="'+(ex.answers[i]!=null?"done":"")+(i===ex.idx?" cur":"")+(ex.flags[i]?" flagged":"")+'" aria-label="السؤال '+(i+1)+(ex.answers[i]!=null?" — تمت إجابته":"")+(ex.flags[i]?" — معلّم للمراجعة":"")+'">'+(i+1)+"</button>";
+    }).join("")+"</div>"+
+    '<div class="af-actions">'+
+    '<button type="button" class="btn btn-ghost" id="exPrev"'+(ex.idx===0?" disabled":"")+">→ السؤال اللي قبله</button>"+
+    '<button type="button" class="btn btn-ghost" id="exFlag">'+(ex.flags[ex.idx]?"🚩 شيل العلم":"🚩 علّم للمراجعة")+"</button>"+
+    (ex.idx<ex.qs.length-1
+      ?'<button type="button" class="btn btn-teal" id="exNext">السؤال اللي بعده ←</button>'
+      :'<button type="button" class="btn btn-amber" id="exSubmit">🏁 تسليم الامتحان</button>')+
+    (ex.idx<ex.qs.length-1?'<button type="button" class="btn btn-amber" id="exSubmit">🏁 تسليم الامتحان</button>':"")+
+    "</div><p class=\"af-note\">تقدر ترجع لأي سؤال من الأرقام فوق، والأسئلة المعلّمة بعلم 🚩 هي اللي تراجعها قبل التسليم.</p>";
+  body.querySelectorAll("[data-ex-choice]").forEach(function(b){
+    b.addEventListener("click",function(){ex.answers[ex.idx]=Number(b.getAttribute("data-ex-choice"));exRender();});
+  });
+  body.querySelectorAll("[data-ex-go]").forEach(function(b){
+    b.addEventListener("click",function(){ex.idx=Number(b.getAttribute("data-ex-go"));exRender();});
+  });
+  var prev=$("exPrev");if(prev)prev.addEventListener("click",function(){if(ex.idx>0){ex.idx--;exRender();}});
+  var next=$("exNext");if(next)next.addEventListener("click",function(){if(ex.idx<ex.qs.length-1){ex.idx++;exRender();}});
+  $("exFlag").addEventListener("click",function(){ex.flags[ex.idx]=!ex.flags[ex.idx];exRender();});
+  $("exSubmit").addEventListener("click",function(){
+    var left=ex.qs.length-ex.answers.filter(function(a){return a!=null;}).length;
+    if(left>0&&!ex.confirming){
+      ex.confirming=true;
+      $("exSubmit").textContent="⚠️ لسه فيه "+left+" سؤال من غير إجابة — اضغط تاني للتسليم";
+      return;
+    }
+    exFinish(false);
+  });
+}
+function exFinish(timeUp){
+  if(ex.done||!ex.qs.length)return;ex.done=true;exStop();
+  $("exTimer").hidden=true;
+  var score=0,topics={},strong=[],weak=[];
+  ex.qs.forEach(function(q,i){
+    if(!topics[q.topic])topics[q.topic]={ok:0,all:0};
+    topics[q.topic].all++;
+    if(ex.answers[i]===q.answer){score++;topics[q.topic].ok++;}
+  });
+  Object.keys(topics).forEach(function(t){
+    if(topics[t].ok===topics[t].all)strong.push(t);else weak.push(t);
+  });
+  weak.sort(function(a,b){return topics[a].ok/topics[a].all-topics[b].ok/topics[b].all;});
+  var pct=Math.round(score/ex.qs.length*100);
+  var mins=Math.max(1,Math.round((Date.now()-ex.startedAt)/60000));
+  var gradeWord=pct>=90?"ممتاز 🏆":pct>=75?"جيد جدًا 👏":pct>=50?"مقبول — ولسه فيه أحسن 💪":"محتاج مراجعة — وده طبيعي قبل الامتحان الحقيقي 🌱";
+  var subjectAr=ex.subject==="math"?"رياضيات":"علوم";
+  var waText="السلام عليكم مستر محمد، خلصت محاكي الامتحان ("+subjectAr+" — الصف "+ex.grade+") وجبت "+score+" من "+ex.qs.length+" ("+pct+"%)."+(weak.length?" الدروس اللي محتاج أراجعها: "+weak.join("، ")+".":"");
+  $("exBody").innerHTML='<div class="dc-score">'+score+" / "+ex.qs.length+" · "+pct+"%</div>"+
+    '<p style="text-align:center;font-weight:900">'+(timeUp?"⏰ الوقت خلص وتم التسليم تلقائيًا. ":"")+gradeWord+" · خلصت في حوالي "+mins+" دقيقة</p>"+
+    "<h4>تحليل الدروس — نقاط القوة والضعف</h4>"+
+    Object.keys(topics).map(function(t){
+      var tp=Math.round(topics[t].ok/topics[t].all*100);
+      return '<div class="ex-topic'+(tp<100?" weak":"")+'">'+(tp===100?"✅":"📌")+" "+t+": "+topics[t].ok+" من "+topics[t].all+" ("+tp+'%)<div class="bar"><i style="width:'+tp+'%"></i></div></div>';
+    }).join("")+
+    (weak.length?'<p><b>🎯 خطة المراجعة:</b> ابدأ بـ«'+weak[0]+'»'+(weak[1]?" وبعدها «"+weak[1]+"»":"")+" في المدرس الذكي تحت، وبعدين عيد المحاكاة بعد يومين وشوف النسبة اتحركت قد إيه.</p>":"<p><b>🎯</b> مفيش درس ضعيف في المحاكاة دي — جرّب مستوى أصعب أو امتحان أطول.</p>")+
+    "<h4>مراجعة كل سؤال</h4>"+
+    ex.qs.map(function(q,i){
+      var ok=ex.answers[i]===q.answer;
+      return '<div class="dc-review"><b>'+(ok?"✅":"❌")+" "+(i+1)+". "+q.q+"</b><br>"+
+        (ok?"إجابتك صح: "+q.choices[q.answer]:"إجابتك: "+(ex.answers[i]==null?"ما جاوبتش":q.choices[ex.answers[i]])+" — الصح: <b>"+q.choices[q.answer]+"</b>")+
+        "<br>"+q.explain+"</div>";
+    }).join("")+
+    '<div class="af-actions">'+
+    '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/201284868100?text='+encodeURIComponent(waText)+'">ابعت النتيجة لمستر محمد واتساب 💬</a>'+
+    '<button type="button" class="btn btn-ghost" id="exSave">📂 سجّلها في ملف الإنجاز</button>'+
+    '<button type="button" class="btn btn-amber" id="exTutor">🧑‍🏫 عالج نقاط الضعف بالمدرس الذكي</button>'+
+    '<button type="button" class="btn btn-teal" id="exRetry">🔁 محاكاة جديدة</button></div>';
+  $("exStart").textContent="📝 ابدأ محاكاة جديدة";
+  $("exSave").addEventListener("click",function(){
+    if(window.__afRecordLevelTest)window.__afRecordLevelTest({score:score,total:ex.qs.length,subject:subjectAr,strong:strong,weak:weak,name:""});
+  });
+  $("exTutor").addEventListener("click",function(){
+    var map={"الكسور":"fractions","الضرب":"muldiv","جدول الضرب":"muldiv","القسمة":"muldiv","الهندسة":"geometry","الأعداد العشرية":"decimals","حالات المادة":"matter","النبات":"living","الحيوان":"living","الأرض والفضاء":"earth","جسم الإنسان":"body"};
+    $("htTopic").value=map[weak[0]]||(ex.subject==="math"?"fractions":"matter");
+    $("htLevel").value=pct>=80?"3":pct>=50?"2":"1";
+    $("hint-tutor").scrollIntoView({behavior:"smooth",block:"start"});
+    htStart();
+  });
+  $("exRetry").addEventListener("click",function(){$("exStart").click();});
+  $("exam-sim").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("exStart").addEventListener("click",function(){
+  exStop();
+  ex.grade=Number($("exGrade").value);ex.subject=$("exSubject").value;
+  var count=Number($("exCount").value),minutes=Number($("exMinutes").value);
+  var r=rngFrom((Math.random()*4294967296)>>>0);
+  ex.qs=ex.subject==="math"
+    ?Array.from({length:count},function(){return mathQ(ex.grade,r);})
+    :scienceQs(ex.grade,r,Math.min(count,SCIENCE.filter(function(s){return s[5]<=ex.grade;}).length));
+  ex.idx=0;ex.answers=new Array(ex.qs.length).fill(null);ex.flags=new Array(ex.qs.length).fill(false);
+  ex.done=false;ex.confirming=false;ex.left=minutes*60;ex.startedAt=Date.now();
+  var timer=$("exTimer");timer.hidden=false;timer.classList.remove("low");timer.textContent=dcFmt(ex.left);
+  ex.timer=setInterval(function(){
+    ex.left--;timer.textContent=dcFmt(Math.max(ex.left,0));
+    if(ex.left<=60)timer.classList.add("low");
+    if(ex.left<=0)exFinish(true);
+  },1000);
+  exRender();
+});
+
+/* ---------- المدرس الذكي: اسأل عن مسألة ---------- */
+function stSimilar(kind){
+  var r=rngFrom((Math.random()*4294967296)>>>0),a,b,c;
+  if(kind==="frac"){c=pick(r,[5,6,8,10]);a=ri(r,1,c-2);b=ri(r,1,c-a-1);
+    return {q:"تدريب مشابه: ما ناتج "+a+"/"+c+" + "+b+"/"+c+"؟",ans:frac(a+b,c)};}
+  if(kind==="mul"){a=ri(r,13,68);b=ri(r,3,9);return {q:"تدريب مشابه: ما ناتج "+a+" × "+b+"؟",ans:String(a*b)};}
+  if(kind==="div"){b=ri(r,3,9);c=ri(r,6,15);return {q:"تدريب مشابه: ما ناتج "+(b*c)+" ÷ "+b+"؟",ans:String(c)};}
+  if(kind==="eq"){a=ri(r,4,19);b=ri(r,9,40);return {q:"تدريب مشابه: لو x + "+a+" = "+(a+b)+"، فما قيمة x؟",ans:String(b)};}
+  if(kind==="pct"){a=pick(r,[40,60,80,120,200]);c=pick(r,[10,20,25,50]);return {q:"تدريب مشابه: ما قيمة "+c+"% من "+a+"؟",ans:String(a*c/100)};}
+  a=ri(r,120,780);b=ri(r,110,690);return {q:"تدريب مشابه: ما ناتج "+a+" + "+b+"؟",ans:String(a+b)};
+}
+function stSolve(raw){
+  var t=String(raw||"").trim().replace(/,/g,".").replace(/−/g,"-").replace(/\*/g,"×").replace(/\//g,"÷");
+  var m,steps=[],kind="add",answer=null,mistake="";
+  if(m=t.match(/^(\d+)\s*÷\s*(\d+)\s*([+\-])\s*(\d+)\s*÷\s*(\d+)$/)){
+    var a=+m[1],b=+m[2],sign=m[3],c=+m[4],d=+m[5];
+    var lcm=b*d/gcd(b,d),n1=a*(lcm/b),n2=c*(lcm/d),n=sign==="+"?n1+n2:n1-n2;
+    steps=["المقامين "+b+" و"+d+" مختلفين، فلازم نوحّد المقامات الأول قبل "+(sign==="+"?"الجمع":"الطرح")+".",
+      "أصغر مقام مشترك بين "+b+" و"+d+" هو "+lcm+".",
+      a+"/"+b+" = "+n1+"/"+lcm+" ، و"+c+"/"+d+" = "+n2+"/"+lcm+".",
+      (sign==="+"?"بنجمع":"بنطرح")+" البسط بس والمقام بيفضل "+lcm+": "+n1+" "+sign+" "+n2+" = "+n+"."];
+    answer=frac(n,lcm);kind="frac";
+    mistake="الغلطة الشائعة: جمع البسط والمقام مع بعض على طول من غير توحيد المقامات.";
+  }else if(m=t.match(/^x\s*([+\-])\s*(\d+(?:\.\d+)?)\s*=\s*(\d+(?:\.\d+)?)$/i)){
+    var a2=+m[2],b2=+m[3],sg=m[1];
+    answer=num(sg==="+"?b2-a2:b2+a2);kind="eq";
+    steps=["هدفنا نخلي x لوحدها في ناحية.",
+      sg==="+"?"بننقل "+a2+" الناحية التانية بالطرح (عكس الجمع).":"بننقل "+a2+" الناحية التانية بالجمع (عكس الطرح).",
+      "x = "+b2+" "+(sg==="+"?"−":"+")+" "+a2+" = "+answer+".",
+      "نتأكد بالتعويض: "+answer+" "+sg+" "+a2+" = "+b2+" ✓"];
+    mistake="الغلطة الشائعة: نقل العدد من غير ما نغيّر العملية لعكسها.";
+  }else if(m=t.match(/^(\d+(?:\.\d+)?)\s*%\s*(?:من|of)?\s*(\d+(?:\.\d+)?)$/i)){
+    var pc=+m[1],base=+m[2];answer=num(base*pc/100);kind="pct";
+    steps=[pc+"% يعني "+pc+" من كل 100.",
+      "بنحسب: "+base+" × "+pc+" ÷ 100.",
+      base+" × "+pc+" = "+num(base*pc)+"، وبعدين ÷ 100 = "+answer+"."];
+    mistake="الغلطة الشائعة: نسيان القسمة على 100 في الآخر.";
+  }else if(m=t.match(/^(-?\d+(?:\.\d+)?)\s*([+\-×÷])\s*(-?\d+(?:\.\d+)?)$/)){
+    var x=+m[1],op=m[2],y=+m[3];
+    if(op==="+"||op==="-"){
+      answer=num(op==="+"?x+y:x-y);kind="add";
+      steps=["بنحاذي الخانات: الآحاد تحت الآحاد والعشرات تحت العشرات.",
+        "بنبدأ من اليمين (الآحاد) ونمشي خانة خانة"+(op==="+"?" مع ترحيل أي عشرة زيادة.":" مع الاستلاف عند الحاجة."),
+        x+" "+op+" "+y+" = "+answer+"."];
+      mistake=op==="+"?"الغلطة الشائعة: نسيان ترحيل العشرة للخانة اللي بعدها.":"الغلطة الشائعة: الطرح من غير استلاف لما الرقم اللي فوق أصغر.";
+    }else if(op==="×"){
+      answer=num(x*y);kind="mul";
+      var tens=Math.floor(Math.abs(x)/10)*10,ones=Math.abs(x)-tens;
+      steps=["بنفكك العدد الأول: "+x+" = "+(x<0?-tens:tens)+" + "+(x<0?-ones:ones)+".",
+        "نضرب كل جزء لوحده: "+(x<0?-tens:tens)+" × "+y+" = "+num((x<0?-tens:tens)*y)+" ، و"+(x<0?-ones:ones)+" × "+y+" = "+num((x<0?-ones:ones)*y)+".",
+        "نجمع الناتجين: "+answer+"."];
+      mistake="الغلطة الشائعة: ضرب الآحاد بس ونسيان العشرات، أو نسيان صفر العشرات.";
+    }else{
+      if(y===0)return null;
+      answer=num(x/y);kind="div";
+      steps=["القسمة عكس الضرب: بنسأل "+y+" × كام = "+x+"؟",
+        "الإجابة "+answer+" لأن "+y+" × "+answer+" = "+x+"."];
+      mistake="الغلطة الشائعة: قلب ترتيب العددين — اللي بنقسمه بييجي الأول.";
+    }
+  }
+  if(answer===null)return null;
+  return {steps:steps,answer:answer,mistake:mistake,similar:stSimilar(kind)};
+}
+function stAsk(){
+  var body=$("stBody"),res=stSolve($("stInput").value);
+  if(!res){
+    body.innerHTML='<div class="ht-hint">مش قادر أقرأ المسألة دي بصيغتها دي. جرّب صيغة من دول: <b dir="ltr">3/4 + 1/2</b> أو <b dir="ltr">45 × 6</b> أو <b dir="ltr">96 ÷ 8</b> أو <b dir="ltr">x + 7 = 15</b> أو <b dir="ltr">25% من 80</b> — ولو المسألة كلامية أو من الواجب، صوّرها وابعتها لمستر محمد واتساب <span dir="ltr">01284868100</span> وهيشرحها بنفسه.</div>';
+    return;
+  }
+  body.innerHTML='<div class="ht-explain"><b>الحل خطوة بخطوة:</b><ol style="margin:8px 0;padding-inline-start:22px;line-height:2">'+
+    res.steps.map(function(s){return "<li>"+s+"</li>";}).join("")+"</ol>"+
+    '<b>الناتج: <span dir="ltr">'+res.answer+'</span></b><br>⚠️ '+res.mistake+"</div>"+
+    '<div class="dc-review"><b>'+res.similar.q+'</b><div class="dc-bar" style="margin-top:10px">'+
+    '<div class="field"><label for="stTry">إجابتك</label><input id="stTry" type="text" dir="ltr" style="text-align:left" autocomplete="off" placeholder="اكتب الناتج"></div>'+
+    '<button type="button" class="btn btn-amber" id="stCheck">اتأكد</button></div>'+
+    '<p class="dc-feedback" id="stFeed" role="status"></p></div>';
+  $("stCheck").addEventListener("click",function(){
+    var v=$("stTry").value.trim().replace(/\s+/g,"");
+    var ok=v===String(res.similar.ans).replace(/\s+/g,"")||Number(v)===Number(res.similar.ans);
+    $("stFeed").textContent=ok?"🎉 صح! كده الفكرة ثبتت. جرّب مسألة أصعب شوية."
+      :"لسه مش صح — ارجع للخطوات فوق وطبّقها بنفس الترتيب على التدريب، وبعدين حاول تاني. (مش هكشف الإجابة على طول عشان تتعلم بجد)";
+  });
+}
+$("stAsk").addEventListener("click",stAsk);
+$("stInput").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();stAsk();}});
+
+/* ---------- معمل التجارب والمحاكاة ---------- */
+function labFrac(){
+  var den=Number($("labFracDen").value),numEl=$("labFracNum");
+  if(Number(numEl.value)>den)numEl.value=den;
+  var n=Number(numEl.value);
+  $("labFracDenV").textContent=den;$("labFracNumV").textContent=n;
+  var bar="";for(var i=0;i<den;i++)bar+='<i class="'+(i<n?"on":"")+'"></i>';
+  $("labFracBar").innerHTML=bar;
+  var simple=frac(n,den);
+  $("labFracOut").innerHTML="الكسر = "+n+"/"+den+(simple!==n+"/"+den?" = "+simple+" بعد التبسيط":"")+"<br><small>المقام "+den+" يعني الكل متقسم "+den+" أجزاء متساوية، والبسط "+n+" يعني أخدنا "+n+" منها</small>";
+}
+function labRect(){
+  var L=Number($("labRectL").value),W=Number($("labRectW").value);
+  $("labRectLV").textContent=L;$("labRectWV").textContent=W;
+  var w=L*17,h=W*11,x=(280-w)/2,y=(140-h)/2;
+  $("labRectSvg").innerHTML='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="var(--amber-soft)" stroke="var(--teal)" stroke-width="3"/>'+
+    '<text x="140" y="'+(y-6)+'" text-anchor="middle" font-weight="900" fill="var(--ink)">'+L+' سم</text>'+
+    '<text x="'+(x+w+8)+'" y="74" font-weight="900" fill="var(--ink)">'+W+'</text>';
+  $("labRectOut").innerHTML="المساحة = "+L+" × "+W+" = "+(L*W)+" سم²<br>المحيط = ("+L+" + "+W+") × 2 = "+((L+W)*2)+" سم";
+}
+var matterDots=[];
+(function(){for(var i=0;i<26;i++)matterDots.push({x:8+(i%9)*11,y:14+Math.floor(i/9)*30,ph:i*1.7});})();
+function labMatter(){
+  var t=Number($("labTemp").value);
+  $("labTempV").textContent=t;
+  var state=t<0?"🧊 ثلج (صلب) — الجزيئات متقاربة وبتهتز في مكانها":t<100?"💧 ماء سائل — الجزيئات بتتحرك وتنزلق حوالين بعضها":"💨 بخار ماء (غاز) — الجزيئات سريعة ومنتشرة في كل المكان";
+  $("labMatterOut").textContent=t+"°م — "+state;
+  var spread=t<0?0:t<100?7:26,speed=t<0?0.4:t<100?1.4:3.2,now=Date.now()/280;
+  $("labMatterBox").innerHTML=matterDots.map(function(d){
+    var dx=Math.sin(now*speed+d.ph)*spread,dy=Math.cos(now*speed*1.3+d.ph)*spread*0.55;
+    var baseY=t<100?d.y+34:d.y;
+    return '<i style="inset-inline-start:'+Math.max(2,Math.min(92,d.x+dx))+'%;top:'+Math.max(4,Math.min(84,baseY+dy))+'%"></i>';
+  }).join("");
+}
+function labCircuit(){
+  var batt=Number($("labBatt").value),res=Number($("labRes").value);
+  $("labBattV").textContent=batt;$("labResV").textContent=res;
+  var power=batt/res;
+  $("labBulb").style.filter=batt===0?"grayscale(1) brightness(.7)":"grayscale(0) brightness("+(0.75+power*0.55)+") drop-shadow(0 0 "+Math.round(power*16)+"px rgba(245,180,0,.85))";
+  $("labCircuitOut").textContent=batt===0?"مفيش بطارية = مفيش كهرباء = المصباح مطفي":
+    "الإضاءة "+(power>=1.5?"قوية جدًا 🌟":power>=0.8?"قوية":power>=0.45?"متوسطة":"ضعيفة")+" — بطاريات أكتر تزود الإضاءة، ومقاومة أكبر تقللها";
+}
+var LAB_Q={
+  frac:{q:"ملاحظة: لو المقام كبر والبسط ثابت (زي 1/2 ثم 1/4 ثم 1/8)، الكسر بيحصل له إيه؟",
+    opts:["بيكبر","بيصغر","بيفضل زي ما هو"],a:1,
+    why:"كل ما نقسم الكل لأجزاء أكتر، كل جزء بيصغر — فـ1/8 أصغر من 1/4 أصغر من 1/2."},
+  rect:{q:"ملاحظة: مستطيلان لهما نفس المحيط، هل لازم تكون مساحتهما متساوية؟",
+    opts:["أيوه دايمًا","لأ، المساحة ممكن تختلف"],a:1,
+    why:"جرّب بنفسك: 8×2 محيطه 20 ومساحته 16، و6×4 محيطه 20 ومساحته 24 — نفس المحيط ومساحة مختلفة."},
+  matter:{q:"ملاحظة: عند أي درجة حرارة بيغلي الماء ويتحول لبخار؟",
+    opts:["0°م","50°م","100°م"],a:2,
+    why:"الماء بيغلي عند 100°م فيتحول لبخار، وبيتجمد عند 0°م فيبقى ثلج."},
+  circuit:{q:"ملاحظة: لو زوّدنا المقاومة في الدائرة، إضاءة المصباح…",
+    opts:["بتزيد","بتقل","ما بتتغيرش"],a:1,
+    why:"المقاومة بتعيق مرور التيار، فكل ما تزيد تقل الإضاءة — جرّبها بالمنزلق فوق."}
+};
+document.querySelectorAll("[data-lab-q]").forEach(function(box){
+  var item=LAB_Q[box.getAttribute("data-lab-q")];if(!item)return;
+  box.innerHTML="<b>🔍 "+item.q+'</b><div class="dc-choices">'+item.opts.map(function(o,i){
+    return '<button type="button" class="dc-choice" data-lab-opt="'+i+'" aria-pressed="false">'+o+"</button>";
+  }).join("")+'</div><p class="dc-feedback" role="status"></p>';
+  box.querySelectorAll("[data-lab-opt]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var i=Number(b.getAttribute("data-lab-opt")),ok=i===item.a;
+      box.querySelectorAll("[data-lab-opt]").forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false");});
+      b.classList.toggle("right",ok);b.classList.toggle("wrong",!ok);
+      box.querySelector(".dc-feedback").textContent=(ok?"🎉 ملاحظة صح! ":"مش بالظبط — جرّب بالمنزلقات فوق وبعدين بص: ")+item.why;
+    });
+  });
+});
+["labFracDen","labFracNum"].forEach(function(id){$(id).addEventListener("input",labFrac);});
+["labRectL","labRectW"].forEach(function(id){$(id).addEventListener("input",labRect);});
+$("labTemp").addEventListener("input",labMatter);
+["labBatt","labRes"].forEach(function(id){$(id).addEventListener("input",labCircuit);});
+labFrac();labRect();labMatter();labCircuit();
+setInterval(function(){if(!document.hidden)labMatter();},900);
+
 })();
 </script>
 
@@ -6980,6 +7395,20 @@ function renderHeroes(){
       '<div class="hw-badges">'+heroBadgesHtml(r.h,isTop?"👑 بطل الأسبوع":"")+"</div></div>";
   }).join("")+"</div>"+
   (isTeacher?"":'<p class="af-note">دي نقاط أولادك المربوطين بحسابك بس، ومحدش تاني بيشوفها.</p>');
+  var streakBox=$("dcStreak");
+  if(streakBox){
+    var days={};
+    students.forEach(function(st){
+      studentTests(st.id).forEach(function(t){var d=heroDate(t.taken_at);if(d)days[d.toDateString()]=1;});
+      studentHomework(st.id).concat(studentPlainActivities(st.id)).forEach(function(a){
+        if(!a.completed)return;var d=heroDate(a.completed_at||a.due_date||a.created_at);if(d)days[d.toDateString()]=1;
+      });
+    });
+    var streak=0,cur=new Date();cur.setHours(0,0,0,0);
+    if(!days[cur.toDateString()])cur.setDate(cur.getDate()-1);
+    while(days[cur.toDateString()]){streak++;cur.setDate(cur.getDate()-1);}
+    streakBox.innerHTML='<span class="flame">🔥 سلسلة الإنجاز من ملف الإنجاز: '+streak+(streak===1?" يوم":" أيام متتالية")+(streak>=7?" — أسبوع كامل يا بطل 🏆":streak>=3?" — كمل، قربت من أسبوع كامل":" — خلّص تحدي النهاردة وسجّله عشان السلسلة تكبر")+"</span>";
+  }
 }
 function render(){
   var isTeacher=isTeacherProfile(profile);
