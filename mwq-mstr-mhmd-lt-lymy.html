@@ -1126,6 +1126,10 @@ header{max-width:100vw}
 .sb-assign{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0}
 .sb-assign .field{margin:0;flex:1 1 220px}
 .sb-status-err{color:var(--coral)!important}
+.sb-toast{pointer-events:none;position:fixed;inset-inline:16px;bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 76px);z-index:200;max-width:560px;margin-inline:auto;background:var(--teal);color:#fff;font-family:"Cairo";font-weight:900;font-size:1rem;line-height:1.7;padding:14px 18px;border-radius:16px;box-shadow:var(--shadow);text-align:center}
+.sb-toast.err{background:var(--coral)}
+.sb-toast[hidden]{display:none}
+@media(max-width:760px){.mobile-cta{left:34px;right:34px;inset-inline:34px;padding:5px;border-radius:14px}.mobile-cta .btn{min-height:38px;padding:5px 6px;font-size:.85rem;border-radius:11px}}
 
 .af-warn{background:var(--amber-soft);border:2px dashed var(--amber);border-radius:18px;padding:16px 20px;font-weight:800;margin-bottom:18px;line-height:1.9}
 .af-warn b{font-family:"Cairo"}
@@ -1721,6 +1725,7 @@ html[data-theme="dark"] #heroes{background:linear-gradient(180deg,rgba(51,39,15,
           <div id="sbParentStudents"><p>جاري تحميل البيانات…</p></div>
         </div>
       </div>
+      <div class="sb-toast" id="sbToast" role="status" aria-live="polite" hidden></div>
       <div class="ach-sub reveal">
         <h3>🔁 اشتراك المتابعة الشهري</h3>
         <p>بدل ما تشتري حصة أو مذكرة وخلاص، الاشتراك الشهري بيخلي المتابعة مستمرة وملف إنجاز ابنك بيكبر معاه أسبوع بعد أسبوع:</p>
@@ -6440,6 +6445,24 @@ $("htTopic").addEventListener("change",function(){if(ht.q)htStart();});
 })();
 </script>
 
+<script>
+/* حماية الحفظ: لو خدمة تسجيل الدخول لسه بتحمّل أو فشل تحميلها، امنع إرسال
+   النموذج الطبيعي اللي كان بيعيد تحميل الصفحة ويمسح الاسم والاختيارات،
+   وخلّي البيانات المكتوبة زي ما هي لحد ما الحفظ يشتغل فعلًا. */
+(function(){
+  ["sbLoginForm","sbSignupForm","sbStudentForm","sbTestForm","sbActivityForm","sbAttendanceForm","sbHomeworkForm"].forEach(function(id){
+    var f=document.getElementById(id);
+    if(!f)return;
+    f.addEventListener("submit",function(e){
+      e.preventDefault();
+      if(!window.__sbReady){
+        var t=document.getElementById("sbToast");
+        if(t){t.textContent="⏳ خدمة الحفظ لسه بتحمّل أو النت ضعيف — بياناتك المكتوبة محفوظة في مكانها، استنى ثواني واضغط حفظ تاني. لو استمرت، حدّث الصفحة وسجّل دخولك من جديد.";t.className="sb-toast err";t.hidden=false;}
+      }
+    });
+  });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 <script>
 /* ===== ملف إنجاز ابني: سحابي عبر Supabase (مفتاح عام فقط + RLS) ===== */
@@ -6449,8 +6472,15 @@ var SUPABASE_URL="https://jysuzbbnehbhvuhcxevd.supabase.co";
 var SUPABASE_KEY="sb_publishable_GBrHhn2K1NVLLV81ZITZqQ_9_fzCnsU";
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
-function authStatus(msg,err){var el=$("sbAuthStatus");if(el){el.textContent=msg||"";el.className="af-status"+(err?" sb-status-err":"");}}
-function status(msg,err){var el=$("sbStatus");if(el){el.textContent=msg||"";el.className="af-status"+(err?" sb-status-err":"");}else authStatus(msg,err);}
+var toastTimer=null;
+function toast(msg,err){
+  var t=$("sbToast");if(!t||!msg||String(msg).length>240)return;
+  t.textContent=msg;t.className="sb-toast"+(err?" err":"");t.hidden=false;
+  if(toastTimer)clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){t.hidden=true;},err?14000:8000);
+}
+function authStatus(msg,err,noToast){var el=$("sbAuthStatus");if(el){el.textContent=msg||"";el.className="af-status"+(err?" sb-status-err":"");}if(msg&&!noToast)toast(msg,err);}
+function status(msg,err){var el=$("sbStatus");if(el){el.textContent=msg||"";el.className="af-status"+(err?" sb-status-err":"");}else authStatus(msg,err);if(msg)toast(msg,err);}
 function showAuth(which){
   var login=which==="login";
   $("sbLoginForm").hidden=!login;
@@ -6461,12 +6491,41 @@ function showAuth(which){
 $("sbTabLogin").addEventListener("click",function(){showAuth("login");});
 $("sbTabSignup").addEventListener("click",function(){showAuth("signup");});
 if(!window.supabase||!window.supabase.createClient){
-  authStatus("⚠️ تعذّر تحميل خدمة تسجيل الدخول. اتأكد من النت وحدّث الصفحة.",true);
+  authStatus("⚠️ تعذّر تحميل خدمة تسجيل الدخول. اتأكد من النت وحدّث الصفحة.",true,true);
   window.__afRecordLevelTest=function(){var sec=$("achievement-file");if(sec)sec.scrollIntoView({behavior:"smooth"});};
   return;
 }
 var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+window.__sbReady=true;
 var me=null, profile=null, parents=[], students=[], tests=[], activities=[], pendingLevelTest=null, busy=false;
+/* صفوف اتحفظت فعلًا ورجع بيها السيرفر في الجلسة دي: لو قراءة RLS خبّتها
+   من قائمة SELECT، تفضل ظاهرة قدام المدرس وما تختفيش بعد الحفظ. */
+var localRows={students:{},tests:{},activities:{}};
+var lastServerIds={students:[],tests:[],activities:[]};
+function mergeLocal(list,table){
+  var seen={};list.forEach(function(r){seen[r.id]=1;});
+  Object.keys(localRows[table]).forEach(function(id){if(!seen[id])list.push(localRows[table][id]);});
+  return list;
+}
+async function insertRow(table,row,optionalCols){
+  var res=await sb.from(table).insert(row).select().single();
+  if(res.error&&optionalCols&&optionalCols.length&&/column|schema cache|PGRST204/i.test(String(res.error.message||""))){
+    var clean={};Object.keys(row).forEach(function(k){if(optionalCols.indexOf(k)<0)clean[k]=row[k];});
+    res=await sb.from(table).insert(clean).select().single();
+  }
+  if(!res.error&&res.data)localRows[table][res.data.id]=res.data;
+  return res;
+}
+function setBtnBusy(form,busyOn){
+  var b=form.querySelector('button[type="submit"]');if(!b)return;
+  if(busyOn){b.dataset.label=b.textContent;b.disabled=true;b.textContent="⏳ جاري الحفظ…";}
+  else{b.disabled=false;if(b.dataset.label)b.textContent=b.dataset.label;}
+}
+function requireTeacher(){
+  if(!me){status("سجّل دخولك الأول قبل الحفظ.",true);return false;}
+  if(!isTeacherProfile(profile)){status("الحفظ من حساب المدرس بس. لو ده حساب ولي أمر، سجّل خروج وادخل بحساب المدرس.",true);return false;}
+  return true;
+}
 
 function pct(t){return t&&Number(t.total_score)>0?Math.round(Number(t.score)/Number(t.total_score)*100):0;}
 function fmtDate(d){
@@ -6494,7 +6553,10 @@ function errAr(e){
   if(/fetch|network/i.test(m))return "مفيش اتصال بالخدمة دلوقتي. اتأكد من النت وحاول تاني.";
   if(/row-level security|permission denied/i.test(m))return "الصلاحية دي مش متاحة لحسابك. لو انت ولي أمر، مستر محمد هو اللي بيضيف الطلاب والاختبارات.";
   if(/duplicate key|already exists|23505/i.test(m))return "حسابك موجود فعلًا في قاعدة البيانات، بس الموقع مش قادر يقرأ دورك (teacher/parent) — دي مشكلة صلاحيات قراءة (RLS) على جدول profiles، مش مشكلة كلمة سر.";
-  return "حصلت مشكلة: "+m;
+  if(/jwt|token.*expired|session.*expired|not authenticated/i.test(m))return "جلسة تسجيل الدخول انتهت. سجّل خروج ودخول من جديد، وبعدها احفظ تاني — بياناتك المكتوبة لسه في مكانها.";
+  if(/column|schema cache|PGRST204/i.test(m))return "في عمود ناقص في جدول قاعدة البيانات. صوّر الرسالة دي وابعتها لزين: "+m;
+  if(/foreign key|23503/i.test(m))return "الطالب أو ولي الأمر المختار مش موجود في قاعدة البيانات. اضغط «تحديث البيانات» واختار من القائمة من جديد.";
+  return "ما اتحفظش ❌ السبب: "+m+((e&&e.code)?" (كود الخطأ: "+e.code+")":"")+" — بياناتك المكتوبة لسه في مكانها، صوّر الرسالة دي لو اتكررت.";
 }
 
 /* الدور بييجي من profiles.role بس، وممنوع أي fallback يحوّل الحساب لولي أمر:
@@ -6816,15 +6878,19 @@ function bindCards(box,isTeacher){
   });
   box.querySelectorAll("[data-del-activity]").forEach(function(b){
     b.addEventListener("click",async function(){
-      var res=await sb.from("activities").delete().eq("id",b.getAttribute("data-del-activity"));
+      var delId=b.getAttribute("data-del-activity");
+      var res=await sb.from("activities").delete().eq("id",delId);
       if(res.error){status(errAr(res.error),true);return;}
+      delete localRows.activities[delId];
       status("اتحذف النشاط.");loadData();
     });
   });
   box.querySelectorAll("[data-del-test]").forEach(function(b){
     b.addEventListener("click",async function(){
-      var res=await sb.from("tests").delete().eq("id",b.getAttribute("data-del-test"));
+      var delId=b.getAttribute("data-del-test");
+      var res=await sb.from("tests").delete().eq("id",delId);
       if(res.error){status(errAr(res.error),true);return;}
+      delete localRows.tests[delId];
       status("اتحذف الاختبار، والمقارنة اتحدثت.");loadData();
     });
   });
@@ -6832,8 +6898,10 @@ function bindCards(box,isTeacher){
     var armed=false;
     b.addEventListener("click",async function(){
       if(!armed){armed=true;b.textContent="متأكد؟ اضغط تاني لحذف الملف واختباراته وأنشطته نهائيًا";return;}
-      var res=await sb.from("students").delete().eq("id",b.getAttribute("data-del-student"));
+      var delId=b.getAttribute("data-del-student");
+      var res=await sb.from("students").delete().eq("id",delId);
       if(res.error){status(errAr(res.error),true);return;}
+      delete localRows.students[delId];
       status("اتحذف ملف الطالب.");loadData();
     });
   });
@@ -6926,6 +6994,8 @@ function render(){
   $("sbUserRole").textContent=!profile?"جاري تجهيز الحساب…":isTeacher?"المدرس":"ولي أمر";
   $("sbUserEmail").textContent=me.email||"";
   if(isTeacher){
+    var keepSel={};
+    ["sbStudentParent","sbTestStudent","sbActivityStudent","sbAttendanceStudent","sbHomeworkStudent"].forEach(function(id){keepSel[id]=$(id).value;});
     var parentOpts='<option value="">بدون ربط دلوقتي — أربطه بعدين</option>'+parents.map(function(p){
       return '<option value="'+esc(p.id)+'">'+esc(p.full_name||"ولي أمر")+(p.phone?" — "+esc(p.phone):"")+"</option>";
     }).join("");
@@ -6937,6 +7007,10 @@ function render(){
     $("sbActivityStudent").innerHTML=studentOpts;
     $("sbAttendanceStudent").innerHTML=studentOpts;
     $("sbHomeworkStudent").innerHTML=studentOpts;
+    Object.keys(keepSel).forEach(function(id){
+      var el=$(id);
+      if(keepSel[id]&&Array.prototype.some.call(el.options,function(o){return o.value===keepSel[id];}))el.value=keepSel[id];
+    });
     var warned=students.map(function(st){return {st:st,alerts:alertsFor(st),review:reviewLessons(st)};})
       .filter(function(w){return w.alerts.length;});
     $("sbWarnings").innerHTML=warned.length?warned.map(function(w){
@@ -6958,35 +7032,59 @@ function render(){
   }
   renderHeroes();
 }
+var loadSeq=0;
 async function loadData(){
-  if(!me){render();return;}
+  if(!me){render();return false;}
   if(!profile){
     try{profile=await ensureProfile(me);}
-    catch(e){render();status("دخلت بنجاح، بس مش قادر أقرأ دور حسابك: "+errAr(e),true);return;}
+    catch(e){render();status("دخلت بنجاح، بس مش قادر أقرأ دور حسابك: "+errAr(e),true);return false;}
   }
+  var seq=++loadSeq;
   var isTeacher=isTeacherProfile(profile);
   try{
+    var newParents=[];
     if(isTeacher){
       var pr=await sb.from("profiles").select("*").eq("role","parent");
       if(pr.error)throw pr.error;
-      parents=pr.data||[];
-    }else parents=[];
+      newParents=pr.data||[];
+    }
     var st=await sb.from("students").select("*").order("created_at",{ascending:true});
     if(st.error)throw st.error;
-    students=st.data||[];
     var te=await sb.from("tests").select("*").order("taken_at",{ascending:true});
     if(te.error)throw te.error;
-    tests=te.data||[];
     var ac=await sb.from("activities").select("*").order("created_at",{ascending:true});
     if(ac.error)throw ac.error;
-    activities=ac.data||[];
+    if(seq!==loadSeq)return false; /* تحميل أحدث بدأ بعدنا: ما نمسحش بياناته ببيانات قديمة */
+    parents=newParents;
+    lastServerIds={
+      students:(st.data||[]).map(function(r){return r.id;}),
+      tests:(te.data||[]).map(function(r){return r.id;}),
+      activities:(ac.data||[]).map(function(r){return r.id;})
+    };
+    students=mergeLocal(st.data||[],"students");
+    tests=mergeLocal(te.data||[],"tests");
+    activities=mergeLocal(ac.data||[],"activities");
     heroesLoaded=true;
     render();
     if(pendingLevelTest&&isTeacher)applyLevelTest(pendingLevelTest);
+    return true;
   }catch(e){
+    if(seq!==loadSeq)return false;
     render();
     status(errAr(e),true);
+    return false;
   }
+}
+async function verifySaved(table,row,okMsg){
+  render(); /* يظهر فورًا من الصف اللي رجع من السيرفر */
+  var ok=await loadData();
+  if(ok&&lastServerIds[table].indexOf(row.id)>=0){status(okMsg);return true;}
+  if(ok){
+    status("اتحفظ في قاعدة البيانات ✅ بس صلاحية القراءة مخبّياه من القائمة بعد التحديث — صوّر الرسالة دي وابعتها لزين عشان يظبط سياسة SELECT لجدول "+table+" مرة واحدة.",true);
+    return true;
+  }
+  status(okMsg+" (والتحديث التلقائي ما كملش، اضغط «تحديث البيانات» للتأكد).");
+  return true;
 }
 var sessionBusyFor=null;
 async function setSession(session){
@@ -7057,28 +7155,39 @@ $("sbRefreshBtn").addEventListener("click",async function(){
     if(profile)status(isTeacherProfile(profile)?"أهلًا مستر محمد ✅ دي لوحة المدرس.":"اتحدثت البيانات ✅");
     return;
   }
-  loadData().then(function(){status("اتحدثت البيانات ✅");});
+  loadData().then(function(ok){
+    if(ok)status("اتحدثت البيانات ✅ طلابك: "+students.length+" · اختبارات: "+tests.length+" · أنشطة وواجبات وحضور: "+activities.length+".");
+  });
 });
 
 $("sbStudentForm").addEventListener("submit",async function(e){
   e.preventDefault();
+  if(!requireTeacher())return;
   var name=$("sbStudentName").value.trim();
   if(!name){status("اكتب اسم الطالب الأول.",true);return;}
-  var res=await sb.from("students").insert({
-    teacher_id:me.id,
-    parent_id:$("sbStudentParent").value||null,
-    full_name:name,
-    grade:$("sbStudentGrade").value,
-    subject:$("sbStudentSubject").value,
-    parent_phone:$("sbStudentPhone").value.trim()||null
-  }).select().single();
-  if(res.error){status(errAr(res.error),true);return;}
-  e.target.reset();
-  status("اتحفظ الطالب "+name+" ✅"+(res.data.parent_id?" وولي أمره يقدر يشوف ملفه دلوقتي.":" اربطه بحساب ولي أمره من قائمة الطلاب تحت عشان يشوف ملفه."));
-  loadData();
+  setBtnBusy(e.target,true);status("⏳ جاري حفظ الطالب "+name+"…");
+  try{
+    var res=await insertRow("students",{
+      teacher_id:me.id,
+      parent_id:$("sbStudentParent").value||null,
+      full_name:name,
+      grade:$("sbStudentGrade").value,
+      subject:$("sbStudentSubject").value,
+      parent_phone:$("sbStudentPhone").value.trim()||null
+    },["parent_phone"]);
+    if(res.error){status(errAr(res.error),true);return;}
+    students=mergeLocal(students.filter(function(x){return x.id!==res.data.id;}),"students");
+    /* نمسح الاسم ورقم الواتساب بس، ونسيب الصف والمادة وولي الأمر زي ما اخترتهم */
+    $("sbStudentName").value="";$("sbStudentPhone").value="";
+    await verifySaved("students",res.data,
+      "اتحفظ الطالب "+name+" ✅ وظهر في قائمة طلابك تحت (العدد دلوقتي "+students.length+")."+
+      (res.data.parent_id?" ولي أمره يقدر يشوف ملفه دلوقتي.":" اربطه بحساب ولي أمره من قائمة الطلاب تحت عشان يشوف ملفه."));
+  }catch(err){status(errAr(err),true);}
+  finally{setBtnBusy(e.target,false);}
 });
 $("sbTestForm").addEventListener("submit",async function(e){
   e.preventDefault();
+  if(!requireTeacher())return;
   var studentId=$("sbTestStudent").value;
   if(!studentId){status("ضيف طالب الأول قبل تسجيل اختبار.",true);return;}
   var score=parseFloat($("sbTestScore").value),total=parseFloat($("sbTestTotal").value);
@@ -7086,39 +7195,49 @@ $("sbTestForm").addEventListener("submit",async function(e){
     status("راجع الدرجة: لازم تكون من صفر لحد الدرجة النهائية، والنهائية أكبر من صفر.",true);return;
   }
   var dateVal=$("sbTestDate").value||todayISO();
-  var res=await sb.from("tests").insert({
-    student_id:studentId,
-    title:$("sbTestTitle").value.trim()||"اختبار متابعة",
-    subject:$("sbTestSubject").value,
-    score:score,total_score:total,
-    strong_lessons:splitLessons($("sbTestStrong").value),
-    weak_lessons:splitLessons($("sbTestWeak").value),
-    taken_at:new Date(dateVal+"T12:00:00").toISOString()
-  });
-  if(res.error){status(errAr(res.error),true);return;}
-  pendingLevelTest=null;
-  e.target.reset();$("sbTestDate").value=todayISO();
-$("sbAttendanceDate").value=todayISO();
-  status("اتحفظ الاختبار ✅ وهيظهر لولي الأمر في حسابه.");
-  loadData();
+  setBtnBusy(e.target,true);status("⏳ جاري حفظ الاختبار…");
+  try{
+    var res=await insertRow("tests",{
+      student_id:studentId,
+      title:$("sbTestTitle").value.trim()||"اختبار متابعة",
+      subject:$("sbTestSubject").value,
+      score:score,total_score:total,
+      strong_lessons:splitLessons($("sbTestStrong").value),
+      weak_lessons:splitLessons($("sbTestWeak").value),
+      taken_at:new Date(dateVal+"T12:00:00").toISOString()
+    },[]);
+    if(res.error){status(errAr(res.error),true);return;}
+    tests=mergeLocal(tests.filter(function(x){return x.id!==res.data.id;}),"tests");
+    pendingLevelTest=null;
+    $("sbTestTitle").value="";$("sbTestScore").value="";$("sbTestTotal").value="";
+    $("sbTestStrong").value="";$("sbTestWeak").value="";$("sbTestDate").value=todayISO();
+    await verifySaved("tests",res.data,"اتحفظ الاختبار ✅ وظهر في ملف الطالب تحت، وهيظهر لولي الأمر في حسابه.");
+  }catch(err){status(errAr(err),true);}
+  finally{setBtnBusy(e.target,false);}
 });
 $("sbActivityForm").addEventListener("submit",async function(e){
   e.preventDefault();
+  if(!requireTeacher())return;
   var studentId=$("sbActivityStudent").value;
   if(!studentId){status("ضيف طالب الأول قبل إضافة نشاط.",true);return;}
   var title=$("sbActivityTitle").value.trim();
   if(!title){status("اكتب النشاط الأول.",true);return;}
-  var res=await sb.from("activities").insert({
-    student_id:studentId,title:title,due_date:$("sbActivityDue").value||null,completed:false
-  });
-  if(res.error){status(errAr(res.error),true);return;}
-  e.target.reset();
-  status("اتحفظ النشاط ✅ وهيظهر لولي الأمر في حسابه.");
-  loadData();
+  setBtnBusy(e.target,true);status("⏳ جاري حفظ النشاط…");
+  try{
+    var res=await insertRow("activities",{
+      student_id:studentId,title:title,due_date:$("sbActivityDue").value||null,completed:false
+    },[]);
+    if(res.error){status(errAr(res.error),true);return;}
+    activities=mergeLocal(activities.filter(function(x){return x.id!==res.data.id;}),"activities");
+    $("sbActivityTitle").value="";$("sbActivityDue").value="";
+    await verifySaved("activities",res.data,"اتحفظ النشاط ✅ وظهر في ملف الطالب تحت، وهيظهر لولي الأمر في حسابه.");
+  }catch(err){status(errAr(err),true);}
+  finally{setBtnBusy(e.target,false);}
 });
 
 $("sbAttendanceForm").addEventListener("submit",async function(e){
   e.preventDefault();
+  if(!requireTeacher())return;
   var studentId=$("sbAttendanceStudent").value;
   if(!studentId){status("ضيف طالب الأول قبل تسجيل الحضور.",true);return;}
   var dateVal=$("sbAttendanceDate").value||todayISO();
@@ -7128,28 +7247,41 @@ $("sbAttendanceForm").addEventListener("submit",async function(e){
   var existing=activities.filter(function(a){
     return a.student_id===studentId&&isAttendance(a)&&a.due_date===dateVal;
   })[0];
-  var res=existing
-    ?await sb.from("activities").update({title:title,completed:stStatus!=="غائب"}).eq("id",existing.id)
-    :await sb.from("activities").insert({student_id:studentId,title:title,due_date:dateVal,completed:stStatus!=="غائب"});
-  if(res.error){status(errAr(res.error),true);return;}
-  $("sbAttendanceNote").value="";
-  status((existing?"اتعدّل":"اتسجّل")+" الحضور ✅ ("+stStatus+" — "+fmtDate(dateVal)+") وهيظهر في ملف الطالب عند ولي الأمر.");
-  loadData();
+  setBtnBusy(e.target,true);status("⏳ جاري حفظ الحضور…");
+  try{
+    var res;
+    if(existing){
+      res=await sb.from("activities").update({title:title,completed:stStatus!=="غائب"}).eq("id",existing.id).select().single();
+      if(!res.error&&res.data)localRows.activities[res.data.id]=res.data;
+    }else{
+      res=await insertRow("activities",{student_id:studentId,title:title,due_date:dateVal,completed:stStatus!=="غائب"},[]);
+    }
+    if(res.error){status(errAr(res.error),true);return;}
+    activities=mergeLocal(activities.filter(function(x){return x.id!==res.data.id;}),"activities");
+    $("sbAttendanceNote").value="";
+    await verifySaved("activities",res.data,(existing?"اتعدّل":"اتسجّل")+" الحضور ✅ ("+stStatus+" — "+fmtDate(dateVal)+") وظهر في ملف الطالب تحت.");
+  }catch(err){status(errAr(err),true);}
+  finally{setBtnBusy(e.target,false);}
 });
 $("sbHomeworkForm").addEventListener("submit",async function(e){
   e.preventDefault();
+  if(!requireTeacher())return;
   var studentId=$("sbHomeworkStudent").value;
   if(!studentId){status("ضيف طالب الأول قبل إضافة واجب.",true);return;}
   var title=$("sbHomeworkTitle").value.trim();
   if(!title){status("اكتب الواجب الأول.",true);return;}
-  var res=await sb.from("activities").insert({
-    student_id:studentId,title:"واجب: "+title,
-    due_date:$("sbHomeworkDue").value||null,completed:false
-  });
-  if(res.error){status(errAr(res.error),true);return;}
-  e.target.reset();
-  status("اتحفظ الواجب ✅ وهيظهر لولي الأمر في ملف ابنه، وعلّم عليه ✓ لما يخلص.");
-  loadData();
+  setBtnBusy(e.target,true);status("⏳ جاري حفظ الواجب…");
+  try{
+    var res=await insertRow("activities",{
+      student_id:studentId,title:"واجب: "+title,
+      due_date:$("sbHomeworkDue").value||null,completed:false
+    },[]);
+    if(res.error){status(errAr(res.error),true);return;}
+    activities=mergeLocal(activities.filter(function(x){return x.id!==res.data.id;}),"activities");
+    $("sbHomeworkTitle").value="";$("sbHomeworkDue").value="";
+    await verifySaved("activities",res.data,"اتحفظ الواجب ✅ وظهر في ملف الطالب تحت، وهيظهر لولي الأمر في حسابه.");
+  }catch(err){status(errAr(err),true);}
+  finally{setBtnBusy(e.target,false);}
 });
 
 function applyLevelTest(r){
